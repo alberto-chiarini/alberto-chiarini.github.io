@@ -5,7 +5,6 @@
   --rule: #e4e1da;
   --accent: #8a2b2b;
   --walk: #8a2b2b;
-  --cool: #3d6a8f;
   --serif: "EB Garamond", Georgia, "Times New Roman", serif;
   --sans: "Inter", system-ui, -apple-system, sans-serif;
 }
@@ -18,7 +17,6 @@
     --rule: #2c2c30;
     --accent: #e08a7a;
     --walk: #e08a7a;
-    --cool: #7fa7c9;
   }
 }
 
@@ -223,65 +221,4 @@ footer .note { margin-top: 0; }
 @media (max-width: 640px) {
   .cv li { padding-left: 0; }
   .cv .term { position: static; display: block; width: auto; }
-}
-
-/* ---------- gallery ---------- */
-.site-header nav a[aria-current="page"] { color: var(--text); }
-.gallery-intro { padding: 24px 0 8px; }
-.gallery-intro h1 { margin-bottom: 16px; }
-.demo { margin: 40px 0 56px; padding: 0; }
-.demo h2 {
-  font-family: var(--serif);
-  font-size: 28px;
-  font-weight: 400;
-  text-transform: none;
-  letter-spacing: 0;
-  color: var(--text);
-  border-bottom: 1px solid var(--rule);
-  margin: 0 0 20px;
-}
-.sim { display: block; width: 100%; background: var(--bg); }
-.sim.square { max-width: 520px; aspect-ratio: 1 / 1; }
-.sim.wide { aspect-ratio: 16 / 9; }
-.spark { display: block; width: 100%; max-width: 520px; height: 90px; margin-top: 12px; }
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 20px;
-  margin-top: 16px;
-  font-family: var(--sans);
-  font-size: 14px;
-  color: var(--muted);
-}
-.controls label { display: flex; align-items: center; gap: 10px; }
-.controls output { display: inline-block; min-width: 3.2em; color: var(--text); font-variant-numeric: tabular-nums; }
-.controls input[type=range] { width: 180px; accent-color: var(--accent); }
-.controls button {
-  font: inherit;
-  color: var(--text);
-  background: transparent;
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  padding: 5px 12px;
-  cursor: pointer;
-}
-.controls button:hover { border-color: var(--muted); }
-.controls button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
-.toggle { display: flex; gap: 6px; }
-.stat {
-  font-family: var(--sans);
-  font-size: 13px;
-  color: var(--muted);
-  margin: 10px 0 0;
-  min-height: 1.4em;
-}
-.demo figcaption { font-size: 18px; margin-top: 8px; }
-.demo figcaption .refs { font-size: 16px; color: var(--muted); }
-.gallery-more { color: var(--muted); }
-.research-more { margin-top: 12px; }
-
-@media (max-width: 640px) {
-  .controls input[type=range] { width: 150px; }
-  .demo h2 { font-size: 24px; }
 }
