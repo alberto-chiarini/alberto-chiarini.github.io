@@ -173,3 +173,30 @@ footer {
   h1 { font-size: 36px; }
   .term { display: block; min-width: 0; }
 }
+
+h3 {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  margin: 28px 0 4px;
+}
+.papers .plinks {
+  font-family: var(--sans);
+  font-size: 13px;
+  display: flex;
+  gap: 14px;
+  margin-top: 2px;
+}
+.papers span.title { color: var(--text); font-size: 21px; }
+.m { white-space: nowrap; }
+.m sup { font-size: .7em; }
+.papers .meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 16px;
+}
+.papers .meta .plinks { margin-top: 0; }
+.papers li { padding: 8px 0 12px; }
+.papers .title { line-height: 1.35; margin-bottom: 4px; }
