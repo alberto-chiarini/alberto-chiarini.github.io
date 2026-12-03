@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery · Alberto Chiarini</title>
+  <meta name="description" content="Interactive simulations of models from Alberto Chiarini's research: Gaussian free field, percolation, Sinkhorn's algorithm and trap models.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="name" href="index.html">Alberto Chiarini</a>
+    <nav>
+      <a href="index.html#research">Research</a>
+      <a href="index.html#papers">Papers</a>
+      <a href="index.html#teaching">Teaching</a>
+      <a href="gallery.html" aria-current="page">Gallery</a>
+      <a href="https://www.math.unipd.it/~chiarini/cv_AlbertoChiarini.pdf">CV</a>
+      <a href="https://photos.app.goo.gl/gzqzRCCOt6eJXB7C2">Drawings</a>
+    </nav>
+  </header>
+
+  <main class="gallery">
+    <section class="gallery-intro">
+      <h1>Gallery</h1>
+      <p>
+        Small simulations of models that appear in my work. They all run in your browser:
+        move the sliders, press <em>New sample</em>, and watch. The pictures are two-dimensional
+        and small, so they are illustrations, not experiments. Several of the results are about
+        dimensions three and higher.
+      </p>
+    </section>
+
+    <!-- 1. Gaussian free field and level sets -->
+    <figure class="demo" data-demo="field">
+      <h2>Level sets of the Gaussian free field</h2>
+      <canvas class="sim square" role="img" aria-label="A sample of a random field on a square grid. Points where the field is above the chosen level are coloured; the largest such cluster is highlighted."></canvas>
+      <div class="controls">
+        <div class="toggle" role="group" aria-label="Model">
+          <button type="button" data-kind="gff" aria-pressed="true">Gaussian free field</button>
+          <button type="button" data-kind="membrane" aria-pressed="false">Membrane model</button>
+        </div>
+        <label>level <i>h</i> = <output name="h">0.00</output>
+          <input type="range" name="h" min="-1.5" max="1.5" step="0.01" value="0">
+        </label>
+        <button type="button" data-action="resample">New sample</button>
+      </div>
+      <p class="stat" aria-live="polite"></p>
+      <figcaption>
+        <p>
+          A sample of the discrete Gaussian free field on a 128&times;128 box: a random surface
+          whose neighbouring heights are strongly correlated. The coloured region is the
+          excursion set {&phi; &ge; <i>h</i>}; its largest cluster is shown in the strongest colour.
+          As <i>h</i> increases the set breaks up into small pieces. The membrane model replaces the
+          Laplacian by the bi-Laplacian, which makes the surface much smoother.
+        </p>
+        <p class="refs">
+          Related:
+          <a href="https://arxiv.org/abs/1808.09947">entropic repulsion and disconnection by level-sets</a>,
+          <a href="https://arxiv.org/abs/2112.09116">level-set percolation of the membrane model</a>,
+          <a href="https://arxiv.org/abs/2012.05230">the harmonic crystal with random conductances</a>.
+        </p>
+      </figcaption>
+    </figure>
+
+    <!-- 2. Random walk on percolation cluster -->
+    <figure class="demo" data-demo="percolation">
+      <h2>A random walk on a percolation cluster</h2>
+      <canvas class="sim square" role="img" aria-label="A random maze of open edges on a grid, with the path of a random walk drawn on the largest connected cluster."></canvas>
+      <div class="controls">
+        <label><i>p</i> = <output name="p">0.55</output>
+          <input type="range" name="p" min="0.45" max="1" step="0.01" value="0.55">
+        </label>
+        <button type="button" data-action="resample">New sample</button>
+      </div>
+      <p class="stat" aria-live="polite"></p>
+      <figcaption>
+        <p>
+          Each edge of a 64&times;64 grid is kept with probability <i>p</i>. A random walk
+          starts on the largest cluster and moves to a uniformly chosen open neighbour at each step.
+          Its path is drawn in colour, darker where it has been more often. Close to the critical
+          value the cluster is full of dead ends and the walk gets trapped. For larger <i>p</i>
+          it spreads out like ordinary Brownian motion. Raising <i>p</i> only adds edges, so you
+          can watch the same environment fill in.
+        </p>
+        <p class="refs">
+          Related:
+          <a href="https://arxiv.org/abs/2508.19929">solidification estimates on supercritical percolation clusters</a>,
+          <a href="https://arxiv.org/abs/1602.01760">invariance principle for degenerate random conductances</a>,
+          <a href="https://arxiv.org/abs/2609.08882">percolation models on supercritical Bernoulli clusters</a>.
+        </p>
+      </figcaption>
+    </figure>
+
+    <!-- 3. Sinkhorn -->
+    <figure class="demo" data-demo="sinkhorn">
+      <h2>Sinkhorn&rsquo;s algorithm</h2>
+      <canvas class="sim square plan" role="img" aria-label="A heat map of an entropic transport plan between two densities, with the densities drawn along the left and bottom edges."></canvas>
+      <canvas class="spark" role="img" aria-label="Error of Sinkhorn's algorithm against the iteration number, on a logarithmic scale."></canvas>
+      <div class="controls">
+        <label>&epsilon; = <output name="eps">0.010</output>
+          <input type="range" name="eps" min="-3" max="-1" step="0.05" value="-2">
+        </label>
+        <button type="button" data-action="resample">New densities</button>
+      </div>
+      <p class="stat" aria-live="polite"></p>
+      <figcaption>
+        <p>
+          Entropic optimal transport between a density &mu; (left) and a density &nu; (bottom),
+          with quadratic cost. The heat map is the transport plan: how much mass at height
+          <i>x</i> is sent to <i>y</i>. Sinkhorn&rsquo;s algorithm alternately fixes the two marginals, and
+          the lower plot shows its error. The straight line on the log scale is exponential
+          convergence. As &epsilon; gets smaller the plan concentrates on the graph of the
+          optimal (Brenier) map, and the algorithm needs more iterations.
+        </p>
+        <p class="refs">
+          Related:
+          <a href="https://arxiv.org/abs/2412.09235">exponential convergence of Sinkhorn&rsquo;s algorithm</a>,
+          <a href="https://arxiv.org/abs/2207.14262">convergence of Schr&ouml;dinger potentials to the Brenier map</a>.
+        </p>
+      </figcaption>
+    </figure>
+
+    <!-- 4. Trap model -->
+    <figure class="demo" data-demo="trap">
+      <h2>The Bouchaud trap model</h2>
+      <canvas class="sim wide" role="img" aria-label="The position of a random walk over time, with long flat stretches where it is stuck in deep traps. Trap depths are shown as bars on the left."></canvas>
+      <div class="controls">
+        <label>&alpha; = <output name="alpha">0.60</output>
+          <input type="range" name="alpha" min="0.3" max="1.5" step="0.05" value="0.6">
+        </label>
+        <button type="button" data-action="resample">New sample</button>
+      </div>
+      <p class="stat" aria-live="polite"></p>
+      <figcaption>
+        <p>
+          A walk on the integers where each site <i>x</i> is a trap of depth &tau;<sub><i>x</i></sub>,
+          with heavy tail P(&tau; &gt; <i>t</i>) = <i>t</i><sup>&minus;&alpha;</sup>. The walk waits an
+          exponential time with mean &tau;<sub><i>x</i></sub> before jumping to a neighbour. The bars on the
+          left show the depths (log scale), and the coloured curve is position against time. For
+          &alpha; &lt; 1 a few deep traps take up most of the time, and the walk becomes subdiffusive.
+          In one dimension its scaling limit is the Fontes&ndash;Isopi&ndash;Newman diffusion. In dimension
+          two and higher it is the fractional kinetics process.
+        </p>
+        <p class="refs">
+          Related:
+          <a href="https://arxiv.org/abs/2302.10156">fractional kinetics equation from interacting Bouchaud trap models</a>.
+        </p>
+      </figcaption>
+    </figure>
+
+    <p class="gallery-more">
+      For hand-drawn pictures, see my <a href="https://photos.app.goo.gl/gzqzRCCOt6eJXB7C2">drawings</a>.
+    </p>
+  </main>
+
+  <footer>
+    <p class="address">
+      Department of Mathematics &ldquo;Tullio Levi-Civita&rdquo;<br>
+      Via Trieste 63, 35121 Padova, Italy
+    </p>
+  </footer>
+
+  <script src="gallery.js"></script>
+</body>
+</html>
