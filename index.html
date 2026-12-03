@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alberto Chiarini</title>
+  <meta name="description" content="Homepage of Alberto Chiarini — research, publications and teaching.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="name" href="#">Alberto Chiarini</a>
+    <nav>
+      <a href="#research">Research</a>
+      <a href="#publications">Papers</a>
+      <a href="#teaching">Teaching</a>
+      <a href="cv.pdf">CV</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <canvas id="walk" aria-hidden="true"></canvas>
+      <div class="intro-text">
+        <h1>Alberto Chiarini</h1>
+        <!-- TODO: replace with your current position and institution -->
+        <p class="role">Mathematician &middot; <span class="muted">Your Department, Your University</span></p>
+        <p>
+          <!-- TODO: write two or three sentences about yourself -->
+          I work in probability theory. This is a short paragraph about who you are,
+          what you work on and what you are currently thinking about. Keep it to
+          two or three sentences.
+        </p>
+        <p class="links">
+          <a href="mailto:you@university.edu">Email</a>
+          <a href="https://arxiv.org/search/?searchtype=author&query=Chiarini%2C+A">arXiv</a>
+          <a href="https://scholar.google.com/">Google Scholar</a>
+          <a href="https://github.com/alberto-chiarini">GitHub</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="research">
+      <h2>Research</h2>
+      <!-- TODO: list your research interests -->
+      <p>My interests include:</p>
+      <ul class="interests">
+        <li>Random walks and random media</li>
+        <li>Interacting particle systems</li>
+        <li>Gaussian fields and percolation</li>
+      </ul>
+    </section>
+
+    <section id="publications">
+      <h2>Papers</h2>
+      <!-- TODO: replace the examples below with your papers. Copy one <li> per paper. -->
+      <ol class="papers" reversed>
+        <li>
+          <a class="title" href="https://arxiv.org/">Title of a recent preprint</a>
+          <span class="authors">with Coauthor One and Coauthor Two</span>
+          <span class="venue">Preprint, 2026</span>
+        </li>
+        <li>
+          <a class="title" href="https://arxiv.org/">Title of a published paper</a>
+          <span class="authors">with Coauthor Three</span>
+          <span class="venue"><em>Journal Name</em>, 2025</span>
+        </li>
+        <li>
+          <a class="title" href="https://arxiv.org/">Another published paper</a>
+          <span class="authors">with Coauthor Four</span>
+          <span class="venue"><em>Journal Name</em>, 2023</span>
+        </li>
+      </ol>
+    </section>
+
+    <section id="teaching">
+      <h2>Teaching</h2>
+      <!-- TODO: list your courses -->
+      <ul class="plain">
+        <li><span class="term">Fall 2026</span> Probability Theory</li>
+        <li><span class="term">Spring 2026</span> Stochastic Processes</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>The picture at the top is a simple random walk, generated freshly each time the page loads. Click it to start a new one.</p>
+  </footer>
+
+  <script src="walk.js"></script>
+</body>
+</html>
